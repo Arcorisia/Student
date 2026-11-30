@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 // Debug shortcut for testing: R makes the player reappear at the respawn point.
 public class DebugKeys : MonoBehaviour
@@ -20,5 +21,8 @@ public class DebugKeys : MonoBehaviour
         player.gameObject.SetActive(false);
         player.transform.position = respawnPoint.position;
         player.gameObject.SetActive(true);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        
+
     }
 }
