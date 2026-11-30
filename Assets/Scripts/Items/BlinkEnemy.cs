@@ -6,6 +6,7 @@ public class BlinkEnemy : MonoBehaviour, IDamagable
     [SerializeField] Collider2D enemyCollider;
     [SerializeField] SpriteRenderer spriteRenderer;
     [SerializeField] Color hitColor;
+    [SerializeField] Color transparent;
     [SerializeField] float blinkWait;
     [SerializeField] int blinkTimes;
 
@@ -21,10 +22,38 @@ public class BlinkEnemy : MonoBehaviour, IDamagable
 
         for (int i = 0; i < blinkTimes; i++)
         {
-            gameObject.SetActive(false);
-            yield return new WaitForSeconds(blinkWait);
             gameObject.SetActive(true);
             yield return new WaitForSeconds(blinkWait);
+            spriteRenderer.color = hitColor;
+
+            gameObject.SetActive(true);
+            yield return new WaitForSeconds(blinkWait);
+            spriteRenderer.color = transparent;
+
+            gameObject.SetActive(true);
+            yield return new WaitForSeconds(blinkWait);
+            spriteRenderer.color = hitColor;
+
+            gameObject.SetActive(true);
+            yield return new WaitForSeconds(blinkWait);
+            spriteRenderer.color = transparent;
+        
+            gameObject.SetActive(true);
+            yield return new WaitForSeconds(blinkWait);
+            spriteRenderer.color = hitColor;
+
+            gameObject.SetActive(true);
+            yield return new WaitForSeconds(blinkWait);
+            spriteRenderer.color = transparent;
+
+            gameObject.SetActive(true);
+            yield return new WaitForSeconds(blinkWait);
+            spriteRenderer.color = hitColor;
+
+            gameObject.SetActive(false);
+            yield return new WaitForSeconds(blinkWait);
+            spriteRenderer.color = transparent;
+           
         }
 
         spriteRenderer.color = Color.white;
