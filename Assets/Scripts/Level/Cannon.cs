@@ -7,6 +7,7 @@ public class Cannon : MonoBehaviour
     [SerializeField] Cannonball cannonballPrefab;
     [SerializeField] float ballSpeed;
     [SerializeField] float fireDelay;
+    [SerializeField] float normalizationVelocity = 1;
 
     float fireTimer;
 
@@ -33,7 +34,7 @@ public class Cannon : MonoBehaviour
             return;
         }
 
-        Vector2 direction = player.position - muzzle.position;
+        Vector2 direction = (player.position - muzzle.position).normalized;
 
         var cannonball = Instantiate(cannonballPrefab,
             muzzle.position,

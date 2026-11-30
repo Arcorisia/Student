@@ -319,15 +319,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ComponentVersion: 3
+  m_ComponentVersion: 4
   m_LightType: 4
   m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 1165331292403794120
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: c62ad6130000000035c0105fd0940a487d7acc2c3a0ad357
+  m_ApplyToSortingLayers: c62ad6130000000035c0105fd0940a487d7acc2c3a0ad357i
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -342,6 +346,9 @@ MonoBehaviour:
   m_ShadowSoftnessFalloffIntensity: 0.5
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
   m_LocalBounds:
     m_Center: {x: 0, y: -0.00000011920929, z: 0}
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
@@ -359,6 +366,19 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1165331292403794120
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 0
+        m_SelectedSource:
+          rid: -2
+        m_Provider2DCache:
+          rid: -2
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -570,6 +590,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7638173942138982443, guid: ca0c6782a16da4cd2924d3e339d844f6, type: 3}
+      propertyPath: m_GravityScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9101311171110458395, guid: ca0c6782a16da4cd2924d3e339d844f6, type: 3}
       propertyPath: m_Name
       value: Player
@@ -596,9 +620,25 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1115056831}
+    - target: {fileID: 1256350771077022246, guid: d036c9fc07cb7442a8320a8049f42b2b, type: 3}
+      propertyPath: ballSpeed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1256350771077022246, guid: d036c9fc07cb7442a8320a8049f42b2b, type: 3}
+      propertyPath: fireDelay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1256350771077022246, guid: d036c9fc07cb7442a8320a8049f42b2b, type: 3}
+      propertyPath: normalizationVelocity
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1900464084362900695, guid: d036c9fc07cb7442a8320a8049f42b2b, type: 3}
       propertyPath: m_Name
       value: Cannon
+      objectReference: {fileID: 0}
+    - target: {fileID: 3712866346216796321, guid: d036c9fc07cb7442a8320a8049f42b2b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4059132780230998285, guid: d036c9fc07cb7442a8320a8049f42b2b, type: 3}
       propertyPath: m_LocalPosition.x
