@@ -10,6 +10,7 @@ public enum PlayerState
     Jumping,
     Firing,
     Hurt,
+    Sprint,
 }
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -28,9 +29,12 @@ public class PlayerPhysics : MonoBehaviour
     [SerializeField] InputActionReference moveInput;
     [SerializeField] InputActionReference jumpInput;
     [SerializeField] InputActionReference fireInput;
+    [SerializeField] InputActionReference Sprint;
     [Header("Bullet")]
     [SerializeField] Transform bulletSpawner;
     [SerializeField] Bullet bulletPrefab;
+
+    [SerializeField] float sprintVelocity = 1.6f;
 
     float horizontalSpeed;
     Vector2 velocity;
@@ -48,6 +52,7 @@ public class PlayerPhysics : MonoBehaviour
     State jumpingState;
     State firingState;
     State hurtState;
+    State sprintState;
 
     void Awake()
     {
@@ -60,6 +65,7 @@ public class PlayerPhysics : MonoBehaviour
         jumpingState = CreateState(PlayerState.Jumping, JumpEnter, JumpUpdate, JumpExit);
         firingState = CreateState(PlayerState.Firing, FiringEnter, null, null);
         hurtState = CreateState(PlayerState.Hurt, HurtEnter, null, HurtExit);
+        sprintState = CreateState(PlayerState.Sprint, null, null, null);
 
         stateMachine = new StateMachine();
         stateMachine.AddState(idleState);
@@ -67,6 +73,7 @@ public class PlayerPhysics : MonoBehaviour
         stateMachine.AddState(jumpingState);
         stateMachine.AddState(firingState);
         stateMachine.AddState(hurtState);
+        stateMachine.AddState(sprintState);
     }
 
     void OnEnable()
@@ -249,6 +256,16 @@ public class PlayerPhysics : MonoBehaviour
         {
             ChangeState(PlayerState.Idle);
         }
+    }
+
+   void SprintMoveHandler(InputAction.CallbackContext ctx) 
+    { 
+    Vector2 moveDir = new Vector2(direction, 0);
+
+    if ((velocity - moveDir).normalized != Vector2.zero) 
+     { 
+        velocity += moveDir; 
+     } 
     }
 
     void JumpStartedHandler(InputAction.CallbackContext ctx)
